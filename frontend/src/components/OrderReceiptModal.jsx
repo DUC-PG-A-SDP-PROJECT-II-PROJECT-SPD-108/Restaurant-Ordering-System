@@ -67,15 +67,15 @@ export default function OrderReceiptModal({
         </button>
 
         {!isAdminView ? (
-          <>
-            <div className="receipt-success-badge no-print">
+          <div className="no-print" style={{ marginBottom: '0.25rem' }}>
+            <div className="receipt-success-badge">
               <i className="fa-solid fa-check"></i>
             </div>
-            <h2 className="no-print">Order Confirmed!</h2>
-            <p className="receipt-subtitle no-print">
-              Your order has been transmitted directly to our kitchen staff.
+            <h2 style={{ margin: '0 0 0.15rem', fontSize: '1.25rem' }}>Order Confirmed!</h2>
+            <p className="receipt-subtitle" style={{ margin: 0, fontSize: '0.78rem' }}>
+              Sent directly to our kitchen staff.
             </p>
-          </>
+          </div>
         ) : (
           <div className="no-print" style={{ textAlign: 'center', marginBottom: '0.75rem' }}>
             <div
@@ -106,21 +106,21 @@ export default function OrderReceiptModal({
           <div
             style={{
               textAlign: 'center',
-              marginBottom: '0.85rem',
+              marginBottom: '0.5rem',
               borderBottom: '1px dashed var(--border-color)',
-              paddingBottom: '0.75rem'
+              paddingBottom: '0.45rem'
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.2rem' }}>
               <div
                 style={{
                   background: '#ffffff',
-                  padding: '3px 8px',
-                  borderRadius: '10px',
+                  padding: '2px 6px',
+                  borderRadius: '8px',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  height: '42px'
+                  height: '32px'
                 }}
               >
                 <img
@@ -130,24 +130,28 @@ export default function OrderReceiptModal({
                 />
               </div>
             </div>
-            <h4 style={{ fontSize: '1.05rem', letterSpacing: '1px', margin: '0 0 0.15rem', color: '#0f172a' }}>
+            <h4 style={{ fontSize: '0.92rem', letterSpacing: '0.8px', margin: '0 0 0.1rem', color: '#0f172a' }}>
               BISTRO &bull; GOOD FOOD GOOD MOOD
             </h4>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
               Phnom Penh, Cambodia &bull; Tel: +855 23 999 888
             </div>
             <div
               style={{
-                fontWeight: 800,
-                fontSize: '1.05rem',
-                marginTop: '0.35rem',
-                color: 'var(--primary)'
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                gap: '0.5rem',
+                marginTop: '0.25rem',
+                flexWrap: 'wrap'
               }}
             >
-              {order.id}
-            </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-              {parseUtcDate(order.timestamp).toLocaleString()}
+              <span style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--primary)' }}>
+                {order.id}
+              </span>
+              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                &bull; {parseUtcDate(order.timestamp).toLocaleString()}
+              </span>
             </div>
           </div>
 
@@ -221,11 +225,12 @@ export default function OrderReceiptModal({
 
           {/* Items breakdown */}
           <div
+            className="receipt-items-scroll"
             style={{
               borderTop: '1px solid var(--border-color)',
               borderBottom: '1px solid var(--border-color)',
-              padding: '0.55rem 0',
-              marginBottom: '0.55rem'
+              padding: '0.4rem 4px 0.4rem 0',
+              marginBottom: '0.45rem'
             }}
           >
             {orderItems.map((item, idx) => (
@@ -331,10 +336,10 @@ export default function OrderReceiptModal({
           <div
             style={{
               textAlign: 'center',
-              marginTop: '0.75rem',
-              paddingTop: '0.5rem',
+              marginTop: '0.45rem',
+              paddingTop: '0.35rem',
               borderTop: '1px dashed var(--border-color)',
-              fontSize: '0.72rem',
+              fontSize: '0.68rem',
               color: 'var(--text-muted)'
             }}
           >
@@ -343,30 +348,34 @@ export default function OrderReceiptModal({
         </div>
 
         <div className="receipt-actions no-print">
-          <button
-            type="button"
-            className="btn btn-primary btn-block"
-            id="print-receipt-btn"
-            onClick={handlePrint}
-          >
-            <i className="fa-solid fa-print"></i> Print 80mm Receipt
-          </button>
-          {!isAdminView && onTrackOrder && (
+          <div className={!isAdminView && onTrackOrder ? 'receipt-actions-row' : ''}>
             <button
               type="button"
-              className="btn btn-secondary btn-block"
-              id="track-order-modal-btn"
-              onClick={() => {
-                onClose();
-                onTrackOrder(order);
-              }}
+              className="btn btn-primary btn-sm"
+              style={{ width: '100%' }}
+              id="print-receipt-btn"
+              onClick={handlePrint}
             >
-              <i className="fa-solid fa-satellite-dish"></i> Track Order Live
+              <i className="fa-solid fa-print"></i> Print 80mm Receipt
             </button>
-          )}
+            {!isAdminView && onTrackOrder && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                style={{ width: '100%' }}
+                id="track-order-modal-btn"
+                onClick={() => {
+                  onClose();
+                  onTrackOrder(order);
+                }}
+              >
+                <i className="fa-solid fa-satellite-dish"></i> Track Order Live
+              </button>
+            )}
+          </div>
           <button
             type="button"
-            className="btn btn-ghost btn-block"
+            className="btn btn-ghost btn-sm btn-block"
             id="close-receipt-btn"
             onClick={onClose}
           >

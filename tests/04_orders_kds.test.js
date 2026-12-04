@@ -1,11 +1,16 @@
 /**
  * TEST SUITE 4: CUSTOMER ORDERS & KITCHEN KDS LIFECYCLE TESTS
+ *
+ * Uses authoritative prices fetched from /menu (no hardcoded dish IDs or prices)
+ * and authenticates every KDS status transition.
  */
 import {
   logHeader,
   logPass,
   logFail,
+  logInfo,
   apiRequest,
+  getKitchenAuth,
   assert
 } from './test-utils.js';
 
@@ -14,9 +19,45 @@ export async function runOrderTests() {
   let passed = 0;
   let failed = 0;
 
-  const testOrderCode = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+  const testOrderCode = `ORD-${Date.now().toString().slice(-6)}`;
 
-  // Test 1: Place Customer Order with String Dish IDs
+  let kitchenAuth = null;
+  try {
+    kitchenAuth = await getKitchenAuth();
+  } catch (err) {
+    logFail('Failed to obtain kitchen token for KDS tests', err);
+    return { passed: 0, failed: 1 };
+  }
+
+  // Resolve real, in-stock dishes and their authoritative prices
+  let dishA = null;
+  let dishB = null;
+  let expectedSubtotal = 0;
+  let expectedTax = 0;
+  let expectedService = 0;
+  let expectedTotal = 0;
+
+  try {
+    const menuRes = await apiRequest('/menu');
+    assert.strictEqual(menuRes.status, 200, 'Menu should return 200');
+    const inStock = (menuRes.data || []).filter(d => d.inStock);
+    assert(inStock.length >= 2, 'Need at least 2 in-stock dishes to place an order');
+
+    dishA = inStock[0];
+    dishB = inStock[1];
+
+    expectedSubtotal = dishA.price * 1 + dishB.price * 2;
+    expectedTax = Number((expectedSubtotal * 0.10).toFixed(2));
+    expectedService = Number((expectedSubtotal * 0.05).toFixed(2));
+    expectedTotal = Number((expectedSubtotal + expectedTax + expectedService).toFixed(2));
+
+    logInfo(`Using ${dishA.id} ($${dishA.price}) x1 and ${dishB.id} ($${dishB.price}) x2 -> expected $${expectedTotal}`);
+  } catch (err) {
+    logFail('Could not resolve menu prices for order tests', err);
+    return { passed: 0, failed: 1 };
+  }
+
+  // Test 1: Place Customer Order with real dish IDs
   try {
     const res = await apiRequest('/orders', {
       method: 'POST',
@@ -29,8 +70,8 @@ export async function runOrderTests() {
         paymentMethod: 'khqr',
         paymentStatus: 'Paid',
         items: [
-          { id: 'dish-1', quantity: 1, price: 38.50 },
-          { id: 'dish-2', quantity: 2, price: 24.00 }
+          { id: dishA.id, quantity: 1, price: dishA.price },
+          { id: dishB.id, quantity: 2, price: dishB.price }
         ]
       }
     });
@@ -39,11 +80,13 @@ export async function runOrderTests() {
     assert.strictEqual(res.data.orderCode, testOrderCode);
     assert.strictEqual(res.data.status, 'pending');
 
-    // Subtotal: 38.50 + 48.00 = 86.50
-    // Tax (10%): 8.65, Service (5%): 4.325 -> Total: 99.475 -> 99.48
-    assert(res.data.totalAmount > 86.50, 'Total should include tax and service');
+    // Exact financial assertion (tax 10% + service 5%)
+    assert.strictEqual(res.data.subtotal, Number(expectedSubtotal.toFixed(2)), 'Subtotal must match menu prices');
+    assert.strictEqual(res.data.tax, expectedTax, 'Tax must be exactly 10%');
+    assert.strictEqual(res.data.serviceFee, expectedService, 'Service fee must be exactly 5%');
+    assert.strictEqual(res.data.totalAmount, expectedTotal, 'Total must equal subtotal + tax + service');
 
-    logPass(`Order placed: ${testOrderCode} ($${res.data.totalAmount}) at Table #04`);
+    logPass(`Order placed: ${testOrderCode} ($${res.data.totalAmount}) at Table #04 with exact pricing`);
     passed++;
   } catch (err) {
     logFail('Place customer order failed', err);
@@ -68,10 +111,11 @@ export async function runOrderTests() {
     failed++;
   }
 
-  // Test 3: Status Transition: pending -> cooking
+  // Test 3: Status Transition: pending -> cooking (authenticated kitchen staff)
   try {
     const res = await apiRequest(`/orders/${testOrderCode}/status`, {
       method: 'PATCH',
+      headers: kitchenAuth.authHeader,
       body: { status: 'cooking' }
     });
     assert.strictEqual(res.status, 200);
@@ -87,6 +131,7 @@ export async function runOrderTests() {
   try {
     const res = await apiRequest(`/orders/${testOrderCode}/status`, {
       method: 'PATCH',
+      headers: kitchenAuth.authHeader,
       body: { status: 'ready' }
     });
     assert.strictEqual(res.status, 200);
@@ -102,6 +147,7 @@ export async function runOrderTests() {
   try {
     const res = await apiRequest(`/orders/${testOrderCode}/status`, {
       method: 'PATCH',
+      headers: kitchenAuth.authHeader,
       body: { status: 'served' }
     });
     assert.strictEqual(res.status, 200);
@@ -110,6 +156,35 @@ export async function runOrderTests() {
     passed++;
   } catch (err) {
     logFail('Transition to served failed', err);
+    failed++;
+  }
+
+  // Test 6: Invalid status payload must be rejected
+  try {
+    const res = await apiRequest(`/orders/${testOrderCode}/status`, {
+      method: 'PATCH',
+      headers: kitchenAuth.authHeader,
+      body: { status: 'teleported' }
+    });
+    assert.strictEqual(res.status, 400, 'Invalid status must return 400');
+    logPass('Invalid status "teleported" rejected with 400');
+    passed++;
+  } catch (err) {
+    logFail('Invalid status validation failed', err);
+    failed++;
+  }
+
+  // Test 7: Order with an empty item list must be rejected
+  try {
+    const res = await apiRequest('/orders', {
+      method: 'POST',
+      body: { orderCode: `${testOrderCode}-EMPTY`, items: [] }
+    });
+    assert.strictEqual(res.status, 400, 'Empty order must return 400');
+    logPass('Order with zero items rejected with 400');
+    passed++;
+  } catch (err) {
+    logFail('Empty order validation failed', err);
     failed++;
   }
 

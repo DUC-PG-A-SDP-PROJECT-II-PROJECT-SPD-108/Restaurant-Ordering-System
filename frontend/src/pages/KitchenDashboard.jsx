@@ -1,12 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { useOrders } from '../context/OrderContext';
+import { useMenu } from '../context/MenuContext';
 import { playAudioAlert } from '../utils/audio';
 import { formatTimeAgo, getElapsedMinutes } from '../utils/date';
 import OrderReceiptModal from '../components/OrderReceiptModal';
 
 export default function KitchenDashboard({ onShowToast }) {
   const { orders, kdsStats, updateOrderStatus, simulateDemoOrder } = useOrders();
+  const { dishes } = useMenu();
   const [filterStatus, setFilterStatus] = useState('all');
+
+  const FALLBACK_DISH_IMAGE = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80';
+
+  const resolveItemImage = (item) => {
+    if (item.image) return item.image;
+    const matched = dishes.find(
+      (d) =>
+        (item.menuItemId && (d.dbId === item.menuItemId || d.id === item.menuItemId)) ||
+        (item.name && d.name?.toLowerCase() === item.name.toLowerCase())
+    );
+    return matched?.image || FALLBACK_DISH_IMAGE;
+  };
   const [printingOrder, setPrintingOrder] = useState(null);
   const [, setTick] = useState(0);
 
@@ -31,10 +45,14 @@ export default function KitchenDashboard({ onShowToast }) {
     }
   };
 
-  const handleStatusChange = (orderId, newStatus) => {
-    updateOrderStatus(orderId, newStatus);
+  const handleStatusChange = async (orderId, newStatus) => {
+    const ok = await updateOrderStatus(orderId, newStatus);
     if (onShowToast) {
-      onShowToast(`Order #${orderId} moved to "${newStatus.toUpperCase()}"`, 'info');
+      if (ok) {
+        onShowToast(`Order #${orderId} moved to "${newStatus.toUpperCase()}"`, 'info');
+      } else {
+        onShowToast(`Failed to update Order #${orderId}. Please check your sign-in session.`, 'error');
+      }
     }
   };
 
@@ -48,9 +66,6 @@ export default function KitchenDashboard({ onShowToast }) {
       {/* Header */}
       <div className="kitchen-header">
         <div className="kds-title-wrap">
-          <div className="kds-live-badge">
-            <span className="pulse-dot"></span> LIVE KDS
-          </div>
           <h2>Kitchen Order Management Station</h2>
         </div>
         <div className="kds-stats-strip">
@@ -167,33 +182,13 @@ export default function KitchenDashboard({ onShowToast }) {
               className={`kds-ticket-card status-${order.status}`}
             >
               <div className="kds-ticket-header">
-                <div>
-                  <span className="kds-order-num">{order.id}</span>
-                  <span
-                    className={`order-status-badge status-${order.status}`}
-                    style={{ marginLeft: '0.4rem' }}
-                  >
-                    {order.status.toUpperCase()}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  {getElapsedMinutes(order.timestamp) >= 15 && order.status !== 'ready' && (
-                    <span
-                      style={{
-                        padding: '2px 6px',
-                        background: 'var(--danger)',
-                        color: '#fff',
-                        borderRadius: 'var(--radius-sm)',
-                        fontSize: '0.7rem',
-                        fontWeight: 800
-                      }}
-                      title="Prep time exceeded 15 minutes"
-                    >
-                      <i className="fa-solid fa-triangle-exclamation"></i> OVERDUE
+                {/* Top Row: Order ID + Status (left) | Print (right) */}
+                <div className="kds-ticket-header-row">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+                    <span className="kds-order-num">{order.id}</span>
+                    <span className={`order-status-badge status-${order.status}`}>
+                      {order.status.toUpperCase()}
                     </span>
-                  )}
-                  <div className="kds-timer-pill">
-                    <i className="fa-solid fa-stopwatch"></i> {formatTimeAgo(order.timestamp)}
                   </div>
                   <button
                     type="button"
@@ -209,12 +204,37 @@ export default function KitchenDashboard({ onShowToast }) {
                       fontWeight: 700,
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.35rem'
+                      gap: '0.35rem',
+                      whiteSpace: 'nowrap'
                     }}
                     title="Print 80mm Kitchen Chit / Receipt"
                   >
                     <i className="fa-solid fa-print"></i> Print
                   </button>
+                </div>
+
+                {/* Bottom Row: OVERDUE (left) | Time (right) */}
+                <div className="kds-ticket-header-row">
+                  <div>
+                    {getElapsedMinutes(order.timestamp) >= 15 && order.status !== 'ready' && (
+                      <span
+                        style={{
+                          padding: '2px 6px',
+                          background: 'var(--danger)',
+                          color: '#fff',
+                          borderRadius: 'var(--radius-sm)',
+                          fontSize: '0.7rem',
+                          fontWeight: 800
+                        }}
+                        title="Prep time exceeded 15 minutes"
+                      >
+                        <i className="fa-solid fa-triangle-exclamation"></i> OVERDUE
+                      </span>
+                    )}
+                  </div>
+                  <div className="kds-timer-pill" style={{ marginLeft: 'auto' }}>
+                    <i className="fa-solid fa-stopwatch"></i> {formatTimeAgo(order.timestamp)}
+                  </div>
                 </div>
               </div>
 
@@ -235,18 +255,30 @@ export default function KitchenDashboard({ onShowToast }) {
                 <ul className="kds-items-list">
                   {order.items.map((item, idx) => (
                     <li key={idx} className="kds-item-entry">
-                      <div>
-                        <span className="kds-item-qty">{item.quantity}x</span>
-                        <span>{item.name}</span>
+                      <img
+                        src={resolveItemImage(item)}
+                        alt={item.name}
+                        className="kds-item-thumb"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = FALLBACK_DISH_IMAGE;
+                        }}
+                      />
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ lineHeight: 1.3 }}>
+                          <span className="kds-item-qty">{item.quantity}x</span>
+                          <span style={{ fontWeight: 600 }}>{item.name}</span>
+                        </div>
                         <span className="kds-item-note">
-                          &bull; {item.spiceLevel}{' '}
+                          &bull; {item.spiceLevel || 'Standard'}{' '}
                           {item.addOns && item.addOns.length > 0
                             ? `[+${item.addOns.join(', ')}]`
                             : ''}
                         </span>
                         {item.note && (
                           <span className="kds-item-note text-warning">
-                            Note: "{item.note}"
+                            Note: &ldquo;{item.note}&rdquo;
                           </span>
                         )}
                       </div>

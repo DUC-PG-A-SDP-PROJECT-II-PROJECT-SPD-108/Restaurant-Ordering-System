@@ -44,6 +44,7 @@ task/
 .DS_Store
 Thumbs.db
 
-# IDE files
+# IDE & AI scratch files
 .vscode/
 .idea/
+.workbuddy-ai/

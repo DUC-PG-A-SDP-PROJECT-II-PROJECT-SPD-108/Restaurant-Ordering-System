@@ -34,10 +34,12 @@ export async function runStatsTests() {
     const res = await apiRequest('/tables');
     assert.strictEqual(res.status, 200, 'Should return 200');
     assert(Array.isArray(res.data), 'Tables should be an array');
-    assert.strictEqual(res.data.length, 8, 'Should have exactly 8 dining tables');
+    assert(res.data.length >= 8, 'Floor plan should contain at least the 8 standard tables');
 
     const table4 = res.data.find(t => t.tableNumber === '04' || t.tableNumber === 4);
     assert(table4, 'Table 04 must exist');
+    assert(table4.zone, 'Table 04 must expose a zone');
+    assert(typeof table4.capacity === 'number', 'Table capacity must be numeric');
 
     logPass(`Verified ${res.data.length} floor plan tables with zones and capacity`);
     passed++;

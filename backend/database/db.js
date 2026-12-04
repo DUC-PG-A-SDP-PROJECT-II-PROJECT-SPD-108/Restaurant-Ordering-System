@@ -11,7 +11,11 @@ if (!fs.existsSync(DB_DIR)) {
   fs.mkdirSync(DB_DIR, { recursive: true });
 }
 
-const DB_PATH = path.join(DB_DIR, 'restaurant.db');
+// Select database file:
+// - DB_FILE explicitly overrides everything (useful for CI)
+// - NODE_ENV=test -> isolated throwaway test database (never touches dev/prod data)
+const DB_FILE = process.env.DB_FILE || (process.env.NODE_ENV === 'test' ? 'restaurant.test.db' : 'restaurant.db');
+const DB_PATH = path.join(DB_DIR, DB_FILE);
 const db = new DatabaseSync(DB_PATH);
 
 // Helper pragma method compatible with better-sqlite3
@@ -107,7 +111,6 @@ try {
         ALTER TABLE orders_new RENAME TO orders;
         CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
         CREATE INDEX IF NOT EXISTS idx_orders_orderType ON orders(orderType);
-        CREATE INDEX IF NOT EXISTS idx_orders_orderCode ON orders(orderCode);
       `);
       db.exec("PRAGMA foreign_keys = ON;");
     } else {
@@ -127,7 +130,6 @@ try {
 
       db.exec("UPDATE orders SET status = 'cooking' WHERE status = 'preparing';");
       db.exec("UPDATE orders SET status = 'served' WHERE status = 'completed' OR status = 'delivered';");
-      db.exec("CREATE INDEX IF NOT EXISTS idx_orders_orderCode ON orders(orderCode);");
     }
   }
 } catch (err) {
@@ -143,6 +145,16 @@ if (fs.existsSync(schemaPath)) {
   } catch (err) {
     console.warn('Schema execution notice:', err.message);
   }
+}
+
+// Enforce unique order codes (guards against random-code collisions and
+// guarantees that GET /orders/:id resolves exactly one order).
+// Also drop the redundant non-unique idx_orders_orderCode if it exists from older schemas.
+try {
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_orderCode_unique ON orders(orderCode);');
+  db.exec('DROP INDEX IF EXISTS idx_orders_orderCode;');
+} catch (err) {
+  console.warn('Unique orderCode index skipped (existing duplicates?):', err.message);
 }
 
 // Ensure restaurant_tables has default tables if empty

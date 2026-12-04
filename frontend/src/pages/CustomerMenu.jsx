@@ -5,6 +5,7 @@ import CategoryPills from '../components/CategoryPills';
 import DishCard from '../components/DishCard';
 import DishModal from '../components/DishModal';
 import CartSidebar from '../components/CartSidebar';
+import ConfirmModal from '../components/ConfirmModal';
 import { useMenu } from '../context/MenuContext';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -25,14 +26,18 @@ export default function CustomerMenu({
   const [dietaryFilter, setDietaryFilter] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
   const [customizingDish, setCustomizingDish] = useState(null);
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   const handleClearCart = (e) => {
     e.stopPropagation();
-    if (window.confirm(language === 'km' ? 'តើអ្នកប្រាកដជាចង់សម្អាតមុខម្ហូបទាំងអស់ក្នុងកន្ត្រកមែនទេ?' : 'Are you sure you want to clear all items in your cart?')) {
-      clearCart();
-      if (onShowToast) {
-        onShowToast(language === 'km' ? 'បានសម្អាតកន្ត្រកជោគជ័យ' : 'Cart cleared successfully', 'info');
-      }
+    setShowClearConfirm(true);
+  };
+
+  const confirmClearCart = () => {
+    clearCart();
+    setShowClearConfirm(false);
+    if (onShowToast) {
+      onShowToast(language === 'km' ? 'បានសម្អាតកន្ត្រកជោគជ័យ' : 'Cart cleared successfully', 'info');
     }
   };
 
@@ -210,7 +215,8 @@ export default function CustomerMenu({
         </div>
       </div>
 
-      {/* Floating Bottom Cart Bar (Always Visible) */}
+      {/* Floating Bottom Cart Bar (Visible only when cart has items) */}
+      {items.length > 0 && (
       <aside className="mobile-floating-cart-bar" aria-label="Cart Bar">
         <div
           className="mobile-cart-bar-details"
@@ -243,13 +249,8 @@ export default function CustomerMenu({
           <button
             type="button"
             className="mobile-cart-bar-clear-btn"
-            onClick={items.length > 0 ? handleClearCart : undefined}
-            disabled={items.length === 0}
-            title={items.length > 0 ? 'Clear All Cart Items' : 'Cart is already empty'}
-            style={{
-              opacity: items.length === 0 ? 0.45 : 1,
-              cursor: items.length === 0 ? 'not-allowed' : 'pointer'
-            }}
+            onClick={handleClearCart}
+            title="Clear All Cart Items"
           >
             <i className="fa-regular fa-trash-can"></i>
             <span className="clear-cart-text">{language === 'km' ? 'សម្អាតកន្ត្រក' : 'Clear Cart'}</span>
@@ -267,6 +268,22 @@ export default function CustomerMenu({
           </button>
         </div>
       </aside>
+      )}
+
+      {/* Clear Cart Confirmation Modal */}
+      <ConfirmModal
+        isOpen={showClearConfirm}
+        title={language === 'km' ? 'សម្អាតកន្ត្រកទំនិញ?' : 'Clear Your Cart?'}
+        message={
+          language === 'km'
+            ? `តើអ្នកប្រាកដជាចង់លុបមុខម្ហូបទាំង ${summary.itemCount || items.length} មុខចេញពីកន្ត្រកមែនទេ?`
+            : `Are you sure you want to remove all ${summary.itemCount || items.length} item(s) from your cart?`
+        }
+        confirmText={language === 'km' ? 'សម្អាតទាំងអស់' : 'Clear Cart'}
+        cancelText={language === 'km' ? 'បោះបង់' : 'Cancel'}
+        onConfirm={confirmClearCart}
+        onCancel={() => setShowClearConfirm(false)}
+      />
 
       {/* Dish Customizer Modal */}
       {customizingDish && (

@@ -44,8 +44,13 @@ export async function runMenuTests() {
     failed++;
   }
 
-  // Test 2: Create Dish with Slug Category ('mains') and Empty Image (Tests Fallback)
+  // Test 2: Create Dish with Slug Category ('pastas') and Empty Image (Tests Fallback)
   try {
+    // Resolve the real numeric ID of the "pastas" category instead of hardcoding it
+    const catsRes = await apiRequest('/categories');
+    const pastasCat = (catsRes.data || []).find(c => c.id === 'pastas');
+    assert(pastasCat, 'The "pastas" category must exist');
+
     const res = await apiRequest('/menu', {
       method: 'POST',
       headers: adminAuth.authHeader,
@@ -60,10 +65,10 @@ export async function runMenuTests() {
 
     assert.strictEqual(res.status, 201, 'Should return 201 Created');
     assert(res.data.id.startsWith('dish-'), 'Created dish should have "dish-X" ID');
-    assert.strictEqual(res.data.categoryId, 4, 'Slug "pastas" should resolve to category ID 4');
+    assert.strictEqual(res.data.categoryId, pastasCat.dbId, 'Slug "pastas" should resolve to the pastas category ID');
     testDishId = res.data.id;
 
-    logPass(`Created dish ${testDishId} with slug "pastas" -> categoryId 4`);
+    logPass(`Created dish ${testDishId} with slug "pastas" -> categoryId ${pastasCat.dbId}`);
     passed++;
   } catch (err) {
     logFail('Create dish failed', err);

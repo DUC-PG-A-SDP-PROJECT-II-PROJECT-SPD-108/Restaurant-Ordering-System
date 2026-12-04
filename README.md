@@ -344,30 +344,34 @@ npm run seed
 
 ## 🧪 ៨. ប្រព័ន្ធតេស្តស្វ័យប្រវត្តិ (Automated Testing Suite)
 
-គម្រោងនេះភ្ជាប់មកជាមួយនូវ **Automated Test Harness** ពេញលេញចំនួន **៨ Test Suites** ដែលមានតេស្តសរុប **៤៣ តេស្ត (43 Passing Tests)** គ្របដណ្តប់គ្រប់មុខងារតាំងពី Integration API រហូតដល់ End-to-End Workflow៖
+គម្រោងនេះភ្ជាប់មកជាមួយនូវ **Automated Test Harness** ពេញលេញចំនួន **៩ Test Suites** ដែលមានតេស្តសរុប **៥២ តេស្ត (52 Passing Tests)** គ្របដណ្តប់គ្រប់មុខងារតាំងពី Integration API រហូតដល់ End-to-End Workflow និង Security៖
 
 ```
-[Suite 1] Authentication & JWT Middleware (5 tests)  - ✅ PASS
-[Suite 2] Categories Management CRUD       (5 tests)  - ✅ PASS
-[Suite 3] Menu Items & Stock Toggle        (7 tests)  - ✅ PASS
+[Suite 1] Authentication & JWT Middleware (7 tests)  - ✅ PASS
+[Suite 2] Categories Management CRUD       (4 tests)  - ✅ PASS
+[Suite 3] Menu Items & Stock Toggle        (5 tests)  - ✅ PASS
 [Suite 4] Orders & KDS 4-Stage Lifecycle   (7 tests)  - ✅ PASS
-[Suite 5] Vouchers & Discount Calculations (4 tests)  - ✅ PASS
+[Suite 5] Vouchers & Discount Calculations (6 tests)  - ✅ PASS
 [Suite 6] Staff & HR Management            (5 tests)  - ✅ PASS
-[Suite 7] Sales Analytics & Dashboard KPIs (4 tests)  - ✅ PASS
+[Suite 7] Sales Analytics & Dashboard KPIs (2 tests)  - ✅ PASS
 [Suite 8] End-to-End Restaurant Workflow   (6 tests)  - ✅ PASS
+[Suite 9] Security & Data Integrity       (10 tests)  - ✅ PASS
 ======================================================================
-TOTAL SUITES : 8 / 8 PASSED (100%)
-TOTAL TESTS  : 43 / 43 PASSED (100%)
-EXEC TIME    : ~2.8 seconds
+TOTAL SUITES : 9 / 9 PASSED (100%)
+TOTAL TESTS  : 52 / 52 PASSED (100%)
+EXEC TIME    : ~1.7 seconds
 ```
+
+> **Test Isolation:** `npm test` បង្កើត **Test Database ដាច់ដោយឡែក** (`backend/data/restaurant.test.db`), បើក Backend លើ Port `5051`, រត់ Test ទាំងអស់ រួចបិទ Server វិញ។
+> Development Database (`restaurant.db`) **មិនត្រូវបានប៉ះពាល់ឡើយ**។
 
 ### របៀបដំណើរការតេស្ត៖
-* **វិធីទី ១ (One-Click Windows):** Double-click លើឯកសារ **`test.bat`**
+* **វិធីទី ១ (One-Click Windows):** Double-click លើឯកសារ **`test.bat`** (បន្ថែម `--ci` ដើម្បីរត់ដោយគ្មាន `pause`)។
 * **វិធីទី ២ (Command Line):**
   ```bash
-  npm test
-  # ឬ
-  node tests/run-all-tests.js
+  npm test              # ពេញលេញ: Test DB + Server + Suites (ណែនាំ)
+  npm run test:suites   # រត់ Suites តែម្នាក់ឯង (ត្រូវមាន Server ដំណើរការរួច)
+  npm run test:security # រត់តែ Security Suite
   ```
 
 ---
