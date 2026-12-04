@@ -1224,7 +1224,6 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
               orders={orders}
               dishes={dishes}
               kdsStats={kdsStats}
-              totalRevenue={totalRevenue}
               occupiedTablesCount={occupiedTablesCount}
               restaurantTables={restaurantTables}
               getTableStatus={getTableStatus}
