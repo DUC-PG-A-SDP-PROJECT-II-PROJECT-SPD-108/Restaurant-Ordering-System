@@ -87,10 +87,14 @@ CREATE TABLE IF NOT EXISTS order_items (
 
 -- Performance Optimization Indexes
 CREATE INDEX IF NOT EXISTS idx_menu_items_category ON menu_items(categoryId);
+CREATE INDEX IF NOT EXISTS idx_menu_items_name_lower ON menu_items(LOWER(name));
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
 CREATE INDEX IF NOT EXISTS idx_orders_orderType ON orders(orderType);
-CREATE INDEX IF NOT EXISTS idx_orders_orderCode ON orders(orderCode);
+CREATE INDEX IF NOT EXISTS idx_orders_createdAt ON orders(createdAt DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_status_createdAt ON orders(status, createdAt DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_table_status ON orders(tableNumber, status);
 CREATE INDEX IF NOT EXISTS idx_order_items_orderId ON order_items(orderId);
+CREATE INDEX IF NOT EXISTS idx_order_items_menuItemId ON order_items(menuItemId);
 
 -- Triggers for Automatic Category Count Synchronization
 CREATE TRIGGER IF NOT EXISTS trg_menu_items_insert_count
@@ -132,6 +136,7 @@ CREATE TABLE IF NOT EXISTS vouchers (
     isFeatured INTEGER NOT NULL DEFAULT 0,
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX IF NOT EXISTS idx_vouchers_code_upper ON vouchers(UPPER(code));
 
 -- Seed Initial Tables (If Empty)
 INSERT OR IGNORE INTO restaurant_tables (tableNumber, zone, capacity, status) VALUES

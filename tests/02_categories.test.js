@@ -30,13 +30,18 @@ export async function runCategoryTests() {
     const res = await apiRequest('/categories');
     assert.strictEqual(res.status, 200, 'Should return 200');
     assert(Array.isArray(res.data), 'Data should be an array');
-    assert(res.data.length >= 6, 'Should have standard 6 categories');
 
-    const mains = res.data.find(c => c.id === 'mains' || c.name.includes('Mains'));
-    assert(mains, 'Should find Mains category');
-    assert.strictEqual(mains.id, 'mains', 'Mains category should map to "mains" slug');
+    // Every one of the six standard slugs must be present (order-independent)
+    const standardSlugs = ['starters', 'mains', 'steaks', 'pastas', 'desserts', 'beverages'];
+    const presentSlugs = res.data.map(c => c.id);
+    for (const slug of standardSlugs) {
+      assert(presentSlugs.includes(slug), `Standard category "${slug}" must exist`);
+    }
 
-    logPass(`Fetched ${res.data.length} categories with correct slug IDs (starters, mains, steaks...)`);
+    const mains = res.data.find(c => c.id === 'mains');
+    assert.strictEqual(mains.name, 'Artisan Mains', 'Mains category should map to the "mains" slug');
+
+    logPass(`Fetched ${res.data.length} categories; all 6 standard slugs verified`);
     passed++;
   } catch (err) {
     logFail('Fetch categories failed', err);

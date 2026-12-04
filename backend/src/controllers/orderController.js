@@ -59,7 +59,9 @@ function formatIsoUtc(dateStr) {
 }
 
 /**
- * Helper to resolve dish from menu_items by id, 'dish-X', or dish name
+ * Helper to resolve dish from menu_items by id, 'dish-X', or dish name.
+ * Returns the authoritative database record (including price) or null when the
+ * dish cannot be found. Client-supplied prices are NEVER trusted.
  */
 function resolveDish(it) {
   let rawId = it.menuItemId || it.dishId || it.id;
@@ -87,23 +89,8 @@ function resolveDish(it) {
     if (dish) return dish;
   }
 
-  // 3. Fallback to default or item data to avoid order failure
-  const fallbackDish = db.prepare('SELECT id, name, price, image FROM menu_items ORDER BY id ASC LIMIT 1').get();
-  if (fallbackDish) {
-    return {
-      id: fallbackDish.id,
-      name: it.name || fallbackDish.name,
-      price: Number(it.price || it.unitPrice || fallbackDish.price),
-      image: it.image || fallbackDish.image
-    };
-  }
-
-  return {
-    id: 1,
-    name: it.name || 'Artisan Dish',
-    price: Number(it.price || it.unitPrice || 10.00),
-    image: it.image || ''
-  };
+  // Not a real menu item -> reject the order instead of inventing a price.
+  return null;
 }
 
 /**
@@ -137,8 +124,18 @@ export function createOrder(req, res) {
       return res.status(400).json({ error: 'Order must contain at least one item' });
     }
 
-    // Determine clean orderCode (e.g. 'ORD-2107')
-    const finalOrderCode = clientOrderCode || clientOrderId || (typeof clientId === 'string' && clientId.startsWith('ORD-') ? clientId : null) || `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+    // Determine clean orderCode (e.g. 'ORD-2107') and guarantee uniqueness
+    const requestedCode =
+      clientOrderCode ||
+      clientOrderId ||
+      (typeof clientId === 'string' && clientId.startsWith('ORD-') ? clientId : null) ||
+      `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    let finalOrderCode = requestedCode;
+    const codeExists = db.prepare('SELECT 1 FROM orders WHERE orderCode = ?');
+    for (let attempt = 0; attempt < 10 && codeExists.get(finalOrderCode); attempt++) {
+      finalOrderCode = `${requestedCode}-${Math.floor(100 + Math.random() * 900)}`;
+    }
 
     // Normalize order type and table
     const mode = diningMode || orderType;
@@ -148,17 +145,31 @@ export function createOrder(req, res) {
 
     let subtotal = 0;
     const itemRecords = [];
+    const unresolvedItems = [];
 
     for (const it of items) {
       const dish = resolveDish(it);
-      const unitPrice = Number(it.unitPrice || it.price || dish.price);
-      const qty = Math.max(1, Number(it.quantity) || 1);
+      if (!dish) {
+        unresolvedItems.push(it?.name || it?.id || it?.menuItemId || 'unknown item');
+        continue;
+      }
+
+      // SECURITY: the price always comes from the database, never from the client.
+      const unitPrice = Number(dish.price);
+      const qty = Math.min(99, Math.max(1, parseInt(it.quantity, 10) || 1));
       subtotal += unitPrice * qty;
       itemRecords.push({
         menuItemId: dish.id,
         name: dish.name,
         quantity: qty,
         unitPrice
+      });
+    }
+
+    if (unresolvedItems.length > 0 || itemRecords.length === 0) {
+      return res.status(400).json({
+        error: 'One or more items are not on the menu',
+        invalidItems: unresolvedItems
       });
     }
 
@@ -333,6 +344,9 @@ export function getOrders(req, res) {
 
       const code = ord.orderCode || `ORD-${1000 + ord.id}`;
 
+      // SECURITY: guests (unauthenticated callers) only receive non-sensitive fields.
+      const isStaff = Boolean(req.user);
+
       return {
         id: code,
         dbId: ord.id,
@@ -341,8 +355,8 @@ export function getOrders(req, res) {
         diningMode: ord.orderType === 'dine_in' ? 'dine-in' : ord.orderType,
         tableNumber: ord.tableNumber ? String(ord.tableNumber) : null,
         customerName: ord.customerName || 'Valued Guest',
-        phone: ord.customerPhone || '',
-        address: ord.deliveryAddress || '',
+        phone: isStaff ? (ord.customerPhone || '') : '',
+        address: isStaff ? (ord.deliveryAddress || '') : '',
         deliveryFee: Number(ord.deliveryFee || 0),
         status: normalizedStatus,
         paymentMethod: ord.paymentMethod || 'cash',

@@ -281,19 +281,35 @@ export function OrderProvider({ children }) {
     return newOrder;
   };
 
-  const updateOrderStatus = (orderId, newStatus) => {
+  const updateOrderStatus = async (orderId, newStatus) => {
     let normStatus = newStatus;
     if (newStatus === 'preparing') normStatus = 'cooking';
     if (newStatus === 'completed' || newStatus === 'delivered') normStatus = 'served';
 
+    let previousStatus = null;
     setOrders(prev =>
       prev.map(order => {
         if (order.id === orderId || order.orderCode === orderId) {
+          previousStatus = order.status;
           return { ...order, status: normStatus };
         }
         return order;
       })
     );
+
+    const ok = await updateOrderStatusInSupabase(orderId, normStatus);
+    if (!ok) {
+      if (previousStatus !== null) {
+        setOrders(prev =>
+          prev.map(order =>
+            order.id === orderId || order.orderCode === orderId
+              ? { ...order, status: previousStatus }
+              : order
+          )
+        );
+      }
+      return false;
+    }
 
     if (normStatus === 'ready') {
       playAudioAlert('order-ready');
@@ -306,15 +322,7 @@ export function OrderProvider({ children }) {
       window.dispatchEvent(new CustomEvent('bistro_order_updated'));
     } catch (e) {}
 
-    // Async persist to Backend
-    updateOrderStatusInSupabase(orderId, normStatus).then(() => {
-      try {
-        localStorage.setItem('aura_bistro_order_sync', Date.now().toString());
-        window.dispatchEvent(new CustomEvent('bistro_order_updated'));
-      } catch (e) {}
-    }).catch(err => {
-      console.warn('Could not update order status in backend:', err);
-    });
+    return true;
   };
 
   const simulateDemoOrder = () => {

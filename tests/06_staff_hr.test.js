@@ -27,9 +27,9 @@ export async function runStaffTests() {
     return { passed: 0, failed: 1 };
   }
 
-  // Test 1: Fetch Staff Roster
+  // Test 1: Fetch Staff Roster (requires admin authentication — see Suite 9)
   try {
-    const res = await apiRequest('/staff');
+    const res = await apiRequest('/staff', { headers: adminAuth.authHeader });
     assert.strictEqual(res.status, 200, 'Should return 200');
     assert(Array.isArray(res.data), 'Staff should be an array');
     assert(res.data.length >= 4, 'Should have initial staff users');
