@@ -5,7 +5,6 @@ export default function AdminDashboardTab({
   orders,
   dishes,
   kdsStats,
-  totalRevenue,
   occupiedTablesCount,
   restaurantTables,
   getTableStatus,
