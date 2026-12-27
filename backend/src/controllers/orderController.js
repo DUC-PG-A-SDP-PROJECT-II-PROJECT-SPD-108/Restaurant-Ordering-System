@@ -1,4 +1,11 @@
 import db from '../../database/db.js';
+import {
+  clampQuantity,
+  sumLineItems,
+  computePercentDiscount,
+  computeTotals,
+  round2
+} from '../lib/orderMath.js';
 
 // Live Server-Sent Events (SSE) Client Subscribers for Real-Time Kitchen Display (KDS)
 const sseClients = new Set();
@@ -143,7 +150,6 @@ export function createOrder(req, res) {
     const normalizedOrderType = isDineIn ? 'dine_in' : (mode === 'takeaway' || mode === 'takeout' ? 'takeaway' : 'delivery');
     const finalTable = isDineIn ? String(tableNumber || '04').padStart(2, '0') : null;
 
-    let subtotal = 0;
     const itemRecords = [];
     const unresolvedItems = [];
 
@@ -156,8 +162,7 @@ export function createOrder(req, res) {
 
       // SECURITY: the price always comes from the database, never from the client.
       const unitPrice = Number(dish.price);
-      const qty = Math.min(99, Math.max(1, parseInt(it.quantity, 10) || 1));
-      subtotal += unitPrice * qty;
+      const qty = clampQuantity(it.quantity);
       itemRecords.push({
         menuItemId: dish.id,
         name: dish.name,
@@ -173,6 +178,9 @@ export function createOrder(req, res) {
       });
     }
 
+    // Pricing rules live in backend/src/lib/orderMath.js (unit-tested in isolation).
+    const subtotal = sumLineItems(itemRecords);
+
     // Process & verify promotional voucher if applied
     const promoInput = (clientVoucherCode || clientPromoCode || '').trim().toUpperCase();
     let appliedVoucherCode = null;
@@ -182,18 +190,20 @@ export function createOrder(req, res) {
       const voucher = db.prepare('SELECT code, discountPercent FROM vouchers WHERE UPPER(code) = ? AND isActive = 1').get(promoInput);
       if (voucher) {
         appliedVoucherCode = voucher.code;
-        finalDiscountAmount = Number(((subtotal * voucher.discountPercent) / 100).toFixed(2));
+        finalDiscountAmount = computePercentDiscount(subtotal, voucher.discountPercent);
       } else if (clientDiscountAmount && Number(clientDiscountAmount) > 0) {
-        finalDiscountAmount = Number(Number(clientDiscountAmount).toFixed(2));
+        finalDiscountAmount = round2(clientDiscountAmount);
       }
     } else if (clientDiscountAmount && Number(clientDiscountAmount) > 0) {
-      finalDiscountAmount = Number(Number(clientDiscountAmount).toFixed(2));
+      finalDiscountAmount = round2(clientDiscountAmount);
     }
 
-    const discountedSubtotal = Math.max(0, subtotal - finalDiscountAmount);
-    const tax = Number((discountedSubtotal * 0.10).toFixed(2));
-    const serviceFee = Number((discountedSubtotal * 0.05).toFixed(2));
-    const totalAmount = Number((discountedSubtotal + tax + serviceFee + Number(deliveryFee)).toFixed(2));
+    const totals = computeTotals({
+      subtotal,
+      discountAmount: finalDiscountAmount,
+      deliveryFee
+    });
+    const { tax, serviceFee, totalAmount } = totals;
 
     const insertOrder = db.prepare(`
       INSERT INTO orders (
@@ -218,7 +228,7 @@ export function createOrder(req, res) {
         deliveryAddress || null,
         Number(deliveryFee),
         customerNotes || specialNotes || '',
-        Number(subtotal.toFixed(2)),
+        totals.subtotal,
         tax,
         serviceFee,
         finalDiscountAmount,
@@ -266,7 +276,7 @@ export function createOrder(req, res) {
       orderCode: finalOrderCode,
       dbId: newDbId,
       status: 'pending',
-      subtotal: Number(subtotal.toFixed(2)),
+      subtotal: totals.subtotal,
       discountAmount: finalDiscountAmount,
       voucherCode: appliedVoucherCode,
       tax,

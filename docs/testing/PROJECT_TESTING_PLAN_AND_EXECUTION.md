@@ -48,7 +48,7 @@
 
 | កម្រិតតេស្ត (Test Level) | ការអនុវត្តក្នុងគម្រោង Aura Bistro (ROS) |
 |---|---|
-| **Unit / Component Testing** | តេស្តអនុគមន៍ និង Validation នីមួយៗដាច់ដោយឡែក (`UT-01`..`UT-13`) |
+| **Unit / Component Testing** | **Unit Tests ពិតប្រាកដ ៤០ Cases** លើ Pure Functions (`tests/unit/orderMath.test.js`, `date.utils.test.js` — `npm run test:unit`) + API-Level Component Checks (`UT-01`..`UT-13`) |
 | **Integration Testing** | តេស្តការតភ្ជាប់ Express Routes → Middlewares (JWT/RBAC) → SQLite DB (`01`–`07`, `09`) |
 | **Regression Testing** | ដំណើរការ `npm test` ឡើងវិញទាំង ៥២ Cases រាល់ពេលកែកូដ ដើម្បីធានាថាមុខងារចាស់មិនខូច |
 | **System Testing** | តេស្តលំហូររួមនៃប្រព័ន្ធទាំងមូល E2E + Isolated Server Boot + Frontend Build (`08_e2e_workflow.test.js`, `vite build`) |
@@ -65,9 +65,30 @@
 
 ---
 
-## 1️⃣ Unit Testing (ការធ្វើតេស្តកម្រិតអនុគមន៍ និង Validation ដាច់ដោយឡែក)
+## 1️⃣ Unit Testing (ការធ្វើតេស្តកម្រិតអនុគមន៍)
 
-ការតេស្តកម្រិត Unit/Component ផ្ទៀងផ្ទាត់ Logic ស្នូល និង Input Validation នីមួយៗដាច់ដោយឡែក (អនុវត្តក្នុង Test Harness Suites `01`, `03`, `04`, `05`, `06`, `08`, `09`)៖
+### ១.១ Unit Tests ពិតប្រាកដ (Pure Functions — គ្មាន Server, គ្មាន Database)
+
+រត់ដោយ **`npm run test:unit`** (ប្រើ `node --test` ស្តង់ដាររបស់ Node.js — គ្មាន Dependency បន្ថែម, ចំណាយពេលត្រឹម **~0.4 វិនាទី**)៖
+
+| ឯកសារ | អ្វីដែលតេស្ត | Cases |
+|---|---|:---:|
+| `tests/unit/orderMath.test.js` | ពន្ធ 10%, Service 5%, បញ្ចុះតម្លៃ %, Delivery Fee, Clamp Quantity, Rounding | ២៣ |
+| `tests/unit/date.utils.test.js` | `parseUtcDate`, `formatTimeAgo`, `getElapsedMinutes` | ១៧ |
+| **សរុប** | | **៤០** |
+
+**ឧទាហរណ៍ Assertions ជាក់ស្តែង៖**
+- `computeTotals({ subtotal: 86.5 })` → tax `8.65`, service `4.33`, total **`99.48`**
+- `computeTotals({ subtotal: 10, discountAmount: 50 })` → total **`0`** (បញ្ចុះតម្លៃមិនអាចធ្វើឱ្យតម្លៃធ្លាក់ក្រោម 0)
+- `computePercentDiscount(200, 15)` → **`30`**
+- `clampQuantity(100)` → **`99`**, `clampQuantity('abc')` → **`1`**
+- `parseUtcDate('2026-12-13 01:30:00')` → អានជា **UTC** ត្រឹមត្រូវ (សម្រាប់ SQLite)
+
+> **ការកែសម្រួលស្ថាបត្យកម្ម:** តក្កវិជ្ជាគណនាតម្លៃត្រូវបាន Extract ចេញពី `orderController.js` ទៅជា Pure Module នៅ **`backend/src/lib/orderMath.js`** ដើម្បីឱ្យអាចតេស្តដាច់ដោយឡែកពី Express និង SQLite។ ការផ្ទៀងផ្ទាត់បន្ទាប់ពី Refactor៖ Unit **40/40** និង Integration **52/52** ឆ្លងកាត់ទាំងអស់ (គ្មាន Regression)។
+
+### ១.២ API-Level Component Checks (UT-01 .. UT-13)
+
+តារាងខាងក្រោមជា **Component-level checks** ដែលរត់តាម HTTP Request ពិត ហើយត្រូវរាប់បញ្ចូលក្នុង **៥២ Cases** នៃ Integration Suite (មិនរាប់ស្ទួនជាមួយ ៤០ Unit Tests ខាងលើ)៖
 
 | ID | Module / Helper | Test Case | លទ្ធផល | Assertions ជាក់ស្តែង |
 | :--- | :--- | :--- | :---: | :--- |

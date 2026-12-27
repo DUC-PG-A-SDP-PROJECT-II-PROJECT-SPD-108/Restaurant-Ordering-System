@@ -3,6 +3,7 @@
  * Executes all automated test suites and produces a unified test report.
  */
 import { logHeader, colors, apiRequest, API_BASE } from './test-utils.js';
+import { recordTestRun } from './utils/recordLogger.js';
 import { runAuthTests } from './01_auth.test.js';
 import { runCategoryTests } from './02_categories.test.js';
 import { runMenuTests } from './03_menu_dishes.test.js';
@@ -85,6 +86,23 @@ async function main() {
     `  ${colors.bright}${'TOTAL'.padEnd(28)} | ${String(totalPassed).padEnd(8)} | ${String(totalFailed).padEnd(8)} | ${totalFailed === 0 ? `${colors.green}ALL PASS` : `${colors.red}FAILURES`}${colors.reset}`
   );
   console.log(`\n  ${colors.gray}Total Duration: ${durationSec}s${colors.reset}`);
+
+  const savedRecord = recordTestRun({
+    command: 'npm test',
+    suiteType: 'API, E2E & Security Suites',
+    unit: 'test-case',
+    passed: totalPassed,
+    failed: totalFailed,
+    durationSec,
+    details: results.map((r) => ({
+      name: r.name,
+      status: r.failed === 0 ? 'PASS' : 'FAIL',
+      summary: `${r.passed} passed, ${r.failed} failed`
+    }))
+  });
+  if (savedRecord) {
+    console.log(`  ${colors.cyan}📝 Recorded ${savedRecord.runId} to TEST_EXECUTION_LOG.md${colors.reset}`);
+  }
 
   if (totalFailed === 0) {
     console.log(`\n${colors.green}${colors.bright}🎉 ALL ${totalPassed} AUTOMATED TESTS COMPLETED WITH ZERO ERRORS!${colors.reset}\n`);

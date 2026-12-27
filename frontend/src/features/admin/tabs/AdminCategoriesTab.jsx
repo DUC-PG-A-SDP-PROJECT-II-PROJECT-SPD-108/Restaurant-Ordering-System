@@ -3,6 +3,8 @@ import React from 'react';
 export default function AdminCategoriesTab({
   categories,
   dishes,
+  filteredCategories,
+  isDishInCategory,
   categorySearchQuery,
   setCategorySearchQuery,
   setSelectedCategory,

@@ -249,6 +249,11 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
   // Load from Supabase on mount if available
   useEffect(() => {
     let isMounted = true;
+    // Only roles allowed to manage staff may read the payroll roster;
+    // the API answers 403 for everyone else, which would log a noisy error.
+    if (!permissions?.canManageStaff) {
+      return () => { isMounted = false; };
+    }
     getStaffUsers().then((remoteUsers) => {
       if (isMounted && remoteUsers && remoteUsers.length > 0) {
         setStaffList((prev) => {
@@ -288,7 +293,7 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
       }
     }).catch(() => {});
     return () => { isMounted = false; };
-  }, []);
+  }, [permissions?.canManageStaff]);
 
   const handleSaveStaff = async (staffMember) => {
     setStaffList((prev) => {
@@ -1221,9 +1226,13 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
           {activeStation === 'dashboard' && (
             <AdminDashboardTab
               user={user}
+              permissions={permissions}
               orders={orders}
               dishes={dishes}
               kdsStats={kdsStats}
+              dineInCount={dineInCount}
+              takeoutCount={takeoutCount}
+              totalOrdersCount={totalOrdersCount}
               occupiedTablesCount={occupiedTablesCount}
               restaurantTables={restaurantTables}
               getTableStatus={getTableStatus}
@@ -1245,6 +1254,7 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
           {/* =============================================================== */}
           {activeStation === 'menu' && (
             <AdminMenuTab
+              permissions={permissions}
               categories={categories}
               dishes={dishes}
               filteredDishes={filteredDishes}
@@ -1267,6 +1277,8 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
             <AdminCategoriesTab
               categories={categories}
               dishes={dishes}
+              filteredCategories={filteredCategories}
+              isDishInCategory={isDishInCategory}
               categorySearchQuery={categorySearchQuery}
               setCategorySearchQuery={setCategorySearchQuery}
               setSelectedCategory={setSelectedCategory}
@@ -1344,6 +1356,7 @@ export default function AdminMenu({ onShowToast, onGoToCustomerWeb, theme, toggl
           {/* =============================================================== */}
           {activeStation === 'staff_hr' && (
             <AdminStaffHrTab
+              permissions={permissions}
               staffList={staffList}
               user={user}
               staffSearchQuery={staffSearchQuery}

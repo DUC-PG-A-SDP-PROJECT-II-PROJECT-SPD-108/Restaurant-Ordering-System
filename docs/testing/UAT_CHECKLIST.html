@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAT Checklist — Aura Bistro (Restaurant Ordering System)</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #d8d8d8;
+    --soft: #f6f6f4;
+    --accent: #8a5a1f;
+    --focus: #fffaf0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 18px 60px;
+    background: #eceae6;
+    color: var(--ink);
+    font-family: "Khmer OS Battambang", "Khmer OS", "Khmer UI", "Leelawadee UI", "Noto Sans Khmer", sans-serif;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .sheet {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 34px 40px 44px;
+    border: 1px solid var(--line);
+  }
+
+  h1 { font-size: 20px; margin: 0 0 4px; font-weight: 700; }
+  h2 { font-size: 14px; margin: 26px 0 10px; font-weight: 700; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; }
+  h3 { font-size: 13px; margin: 18px 0 8px; font-weight: 700; color: var(--accent); }
+  p  { margin: 0 0 10px; }
+
+  .sub { color: var(--muted); font-size: 12px; margin: 0; }
+
+  .head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 20px; border-bottom: 2px solid var(--ink); padding-bottom: 14px;
+  }
+
+  .brand { font-size: 11px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
+
+  .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; margin-top: 12px;
+  }
+
+  .field { display: flex; align-items: center; gap: 8px; }
+  .field label { white-space: nowrap; font-size: 12px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-size: 11.5px; font-weight: 700; }
+  td { font-size: 12px; }
+
+  .id { width: 58px; white-space: nowrap; font-weight: 700; font-size: 11px; }
+  .result { width: 118px; white-space: nowrap; }
+  .note { width: 150px; }
+
+  .scale th, .scale td { text-align: center; }
+  .scale th:first-child, .scale td:first-child { text-align: left; }
+  .scale td:first-child { font-size: 12px; }
+
+  input[type="text"] {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dotted #9a9a9a;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 2px 4px;
+    color: var(--ink);
+  }
+
+  input[type="text"]:focus {
+    outline: none;
+    border-bottom: 1.5px solid var(--accent);
+    background: var(--focus);
+  }
+
+  input[type="text"]::placeholder { color: #b3b3b3; font-size: 12px; }
+
+  textarea {
+    width: 100%;
+    min-height: 58px;
+    border: 1px solid var(--line);
+    background: #fcfcfc;
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 7px 9px;
+    color: var(--ink);
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  textarea:focus { outline: none; border-color: var(--accent); background: var(--focus); }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    margin: 0 5px 0 0;
+    vertical-align: -2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  label.opt {
+    display: block;
+    cursor: pointer;
+    font-size: 11.5px;
+    line-height: 1.9;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  label.opt:hover { color: var(--accent); }
+
+  .cell-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px dotted #c9c9c9;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 2px 2px;
+  }
+  .cell-input:focus { outline: none; background: var(--focus); border-bottom-color: var(--accent); }
+
+  .legend { font-size: 11px; color: var(--muted); margin: 4px 0 0; }
+
+  .open-q { margin-bottom: 14px; }
+  .open-q .q { font-weight: 700; margin-bottom: 6px; }
+
+  .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 14px; }
+  .sign-box { border-top: 1px solid var(--ink); padding-top: 6px; font-size: 11.5px; color: var(--muted); margin-top: 46px; }
+
+  .actions {
+    max-width: 900px; margin: 0 auto 14px;
+    display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap;
+  }
+  .actions button {
+    font-family: inherit; font-size: 13px; padding: 9px 18px; cursor: pointer;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+  }
+  .actions button.ghost { background: #fff; color: var(--ink); }
+  .actions button:hover { opacity: .85; }
+  .status { font-size: 12px; color: var(--muted); margin-right: auto; }
+
+  .tip { background: var(--soft); border-left: 3px solid var(--accent); padding: 10px 14px; font-size: 12px; margin: 10px 0 0; }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { border: none; padding: 0; max-width: none; }
+    .actions, .no-print { display: none !important; }
+    h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; }
+    input[type="text"], .cell-input, textarea { border-color: #bbb; background: transparent !important; }
+    @page { size: A4; margin: 13mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="actions no-print">
+  <span class="status" id="status">ទម្រង់រក្សាទុកស្វ័យប្រវត្តិក្នុង Browser</span>
+  <button class="ghost" onclick="window.print()">Print / Save as PDF</button>
+  <button onclick="clearAll()">Clear form</button>
+</div>
+
+<form id="uatForm" class="sheet" autocomplete="off" onsubmit="return false;">
+
+  <div class="head">
+    <div>
+      <div class="brand">Aura Bistro · Restaurant Ordering System</div>
+      <h1>ទម្រង់វាយតម្លៃប្រព័ន្ធ (UAT Checklist)</h1>
+      <p class="sub">សូមបំពេញទម្រង់នេះ បន្ទាប់ពីសាកល្បងប្រើប្រព័ន្ធដោយខ្លួនឯង</p>
+    </div>
+    <div style="text-align:right; font-size:11px; color:#6b6b6b; white-space:nowrap;">
+      Group 8<br>ឆ្នាំ ២០២៦
+    </div>
+  </div>
+
+  <h2>១. ព័ត៌មានអ្នកសាកល្បង</h2>
+  <div class="meta-grid">
+    <div class="field"><label for="f-name">ឈ្មោះ</label><input id="f-name" name="name" type="text" placeholder="បំពេញនៅទីនេះ"></div>
+    <div class="field"><label for="f-date">កាលបរិច្ឆេទ</label><input id="f-date" name="date" type="text" placeholder="ថ្ងៃ/ខែ/ឆ្នាំ"></div>
+    <div class="field"><label for="f-role">តួនាទី</label><input id="f-role" name="role" type="text" placeholder="ឧ. អតិថិជន / ចុងភៅ"></div>
+    <div class="field"><label for="f-phone">លេខទូរស័ព្ទ</label><input id="f-phone" name="phone" type="text" placeholder="0XX XXX XXX"></div>
+    <div class="field"><label for="f-device">ឧបករណ៍ប្រើ</label><input id="f-device" name="device" type="text" placeholder="ឧ. ទូរស័ព្ទ / Laptop"></div>
+    <div class="field"><label for="f-browser">Browser</label><input id="f-browser" name="browser" type="text" placeholder="ឧ. Chrome / Safari"></div>
+  </div>
+
+  <div class="tip">
+    <strong>សូមអានមុនចាប់ផ្តើម៖</strong> សាកល្បងប្រើប្រព័ន្ធដោយខ្លួនឯងធម្មតា។ បើអ្នកជាប់ ឬមិនយល់ សូមកត់ត្រាទុក — <em>មិនចាំបាច់សួរអ្នកអភិវឌ្ឍន៍ទេ</em>។ គ្មានចម្លើយណាខុសទេ។
+  </div>
+
+  <h2>២. សេណារីយ៉ូសាកល្បង (១៧ សេណារីយ៉ូ)</h2>
+  <p class="legend">ជ្រើស «ជោគជ័យ» ឬ «បរាជ័យ»។ បើបរាជ័យ សូមសរសេរអ្វីដែលកើតឡើងក្នុងជួរ «មតិ»។</p>
+
+  <h3>ក. អតិថិជន (Customer)</h3>
+  <table>
+    <thead>
+      <tr><th class="id">លេខ</th><th>អ្វីដែលត្រូវសាកល្បង</th><th>ជំហាន</th><th class="result">លទ្ធផល</th><th class="note">មតិ / បញ្ហា</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="id">UAT-01</td>
+        <td>មើល Menu និងស្វែងរកម្ហូប</td>
+        <td>បើកទំព័រដើម → ជ្រើស Category → វាយពាក្យក្នុងប្រអប់ស្វែងរក</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-01" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-01" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-01-note" aria-label="មតិ UAT-01"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-02</td>
+        <td>បន្ថែមទៅកន្ត្រក និងកែចំនួន</td>
+        <td>ចុច «បន្ថែម» → បើកកន្ត្រក → បង្កើន/បន្ថយចំនួន</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-02" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-02" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-02-note" aria-label="មតិ UAT-02"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-03</td>
+        <td>ប្រើកូដបញ្ចុះតម្លៃ (Voucher)</td>
+        <td>Checkout → បញ្ចូល <strong>AURAVIP15</strong></td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-03" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-03" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-03-note" aria-label="មតិ UAT-03"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-04</td>
+        <td>បញ្ជាទិញ និងមើលវិក្កយបត្រ</td>
+        <td>បញ្ជាក់ការបញ្ជាទិញ → មើលវិក្កយបត្រ → ព្យាយាម Print</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-04" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-04" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-04-note" aria-label="មតិ UAT-04"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-05</td>
+        <td>តាមដានស្ថានភាពការបញ្ជាទិញ</td>
+        <td>បើក «តាមដានការបញ្ជាទិញ» → មើលដំណាក់កាល</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-05" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-05" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-05-note" aria-label="មតិ UAT-05"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>ខ. ផ្ទះបាយ (Kitchen)</h3>
+  <table>
+    <thead>
+      <tr><th class="id">លេខ</th><th>អ្វីដែលត្រូវសាកល្បង</th><th>ជំហាន</th><th class="result">លទ្ធផល</th><th class="note">មតិ / បញ្ហា</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="id">UAT-06</td>
+        <td>ទទួលការបញ្ជាទិញថ្មី</td>
+        <td>ចូលជា <strong>kitchen / kitchen123</strong> → បើក «Order Receiving»</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-06" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-06" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-06-note" aria-label="មតិ UAT-06"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-07</td>
+        <td>ចម្អិន និងបញ្ចប់ការបញ្ជាទិញ</td>
+        <td>ចុច «ចាប់ផ្តើមចម្អិន» → «រួចរាល់» → «បានបម្រើ»</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-07" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-07" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-07-note" aria-label="មតិ UAT-07"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>គ. បុគ្គលិករត់តុ (Staff)</h3>
+  <table>
+    <thead>
+      <tr><th class="id">លេខ</th><th>អ្វីដែលត្រូវសាកល្បង</th><th>ជំហាន</th><th class="result">លទ្ធផល</th><th class="note">មតិ / បញ្ហា</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="id">UAT-08</td>
+        <td>គ្រប់គ្រងស្ថានភាពតុ</td>
+        <td>ចូលជា <strong>staff / staff123</strong> → បើក «ផែនទីតុ» → ចុចលើតុ</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-08" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-08" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-08-note" aria-label="មតិ UAT-08"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-09</td>
+        <td>ឆ្លើយតបការហៅបុគ្គលិក</td>
+        <td>អតិថិជនចុច «ហៅបុគ្គលិក» → បុគ្គលិកមើលផែនទីតុ → ចុច «ដោះស្រាយ»</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-09" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-09" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-09-note" aria-label="មតិ UAT-09"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>ឃ. អ្នកគ្រប់គ្រង (Admin / Manager)</h3>
+  <table>
+    <thead>
+      <tr><th class="id">លេខ</th><th>អ្វីដែលត្រូវសាកល្បង</th><th>ជំហាន</th><th class="result">លទ្ធផល</th><th class="note">មតិ / បញ្ហា</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="id">UAT-10</td>
+        <td>បន្ថែម / កែម្ហូប និងបិទ-បើកស្តុក</td>
+        <td>ចូលជា <strong>admin / admin123</strong> → «Menu &amp; Stock» → បន្ថែមម្ហូប → បិទស្តុក</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-10" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-10" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-10-note" aria-label="មតិ UAT-10"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-11</td>
+        <td>បង្កើតកូដបញ្ចុះតម្លៃថ្មី</td>
+        <td>«Discounts &amp; Vouchers» → បង្កើត <strong>TEST20</strong> (20%)</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-11" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-11" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-11-note" aria-label="មតិ UAT-11"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-12</td>
+        <td>មើលរបាយការណ៍លក់ និង Export</td>
+        <td>«Sales Reports» → ជ្រើសថ្ងៃ → ចុច Export Excel</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-12" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-12" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-12-note" aria-label="មតិ UAT-12"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-13</td>
+        <td>បន្ថែមបុគ្គលិកថ្មី</td>
+        <td>«Staff &amp; HR» → បន្ថែមបុគ្គលិក → ព្យាយាមចូលដោយគណនីនោះ</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-13" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-13" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-13-note" aria-label="មតិ UAT-13"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-14</td>
+        <td>សិទ្ធិតាមតួនាទី (RBAC)</td>
+        <td>ចូលជា kitchen → មើល Menu ចំហៀង</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-14" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-14" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-14-note" aria-label="មតិ UAT-14"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>ង. ការប្រើប្រាស់ទូទៅ (Non-Functional)</h3>
+  <table>
+    <thead>
+      <tr><th class="id">លេខ</th><th>អ្វីដែលត្រូវសាកល្បង</th><th>ជំហាន</th><th class="result">លទ្ធផល</th><th class="note">មតិ / បញ្ហា</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="id">UAT-15</td>
+        <td>ប្រើលើទូរស័ព្ទ</td>
+        <td>បើកលើទូរស័ព្ទ → រំកិលឡើងចុះ → ចុចប៊ូតុង</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-15" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-15" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-15-note" aria-label="មតិ UAT-15"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-16</td>
+        <td>ប្តូរភាសា ខ្មែរ / អង់គ្លេស</td>
+        <td>ចុចប៊ូតុងភាសា → មើលអក្សរទាំងអស់</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-16" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-16" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-16-note" aria-label="មតិ UAT-16"></td>
+      </tr>
+      <tr>
+        <td class="id">UAT-17</td>
+        <td>ផ្ទាំងងងឹត / ភ្លឺ (Dark / Light)</td>
+        <td>ចុចប៊ូតុង Theme → មើលពណ៌ និងភាពអានច្បាស់</td>
+        <td class="result">
+          <label class="opt"><input type="radio" name="UAT-17" value="pass">ជោគជ័យ</label>
+          <label class="opt"><input type="radio" name="UAT-17" value="fail">បរាជ័យ</label>
+        </td>
+        <td class="note"><input class="cell-input" type="text" name="UAT-17-note" aria-label="មតិ UAT-17"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>៣. ការវាយតម្លៃរួម (ដាក់ពិន្ទុ ១ ដល់ ៥)</h2>
+  <p class="legend">១ = ខ្សោយបំផុត · ២ = ខ្សោយ · ៣ = មធ្យម · ៤ = ល្អ · ៥ = ល្អបំផុត</p>
+
+  <table class="scale">
+    <thead>
+      <tr>
+        <th style="width:46%">ចំណុចវាយតម្លៃ</th>
+        <th>១</th><th>២</th><th>៣</th><th>៤</th><th>៥</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ភាពងាយស្រួលប្រើ (ដឹងថាត្រូវចុចអ្វី)</td>
+        <td><input type="radio" name="rate-easy" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-easy" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-easy" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-easy" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-easy" value="5" aria-label="5"></td></tr>
+      <tr><td>ការរចនា និងពណ៌</td>
+        <td><input type="radio" name="rate-design" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-design" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-design" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-design" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-design" value="5" aria-label="5"></td></tr>
+      <tr><td>ភាពច្បាស់នៃអក្សរខ្មែរ</td>
+        <td><input type="radio" name="rate-khmer" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-khmer" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-khmer" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-khmer" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-khmer" value="5" aria-label="5"></td></tr>
+      <tr><td>ល្បឿនឆ្លើយតប</td>
+        <td><input type="radio" name="rate-speed" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-speed" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-speed" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-speed" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-speed" value="5" aria-label="5"></td></tr>
+      <tr><td>ដំណើរការបញ្ជាទិញរលូន</td>
+        <td><input type="radio" name="rate-flow" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-flow" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-flow" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-flow" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-flow" value="5" aria-label="5"></td></tr>
+      <tr><td>ភាពជឿជាក់ (គ្មាន Error លោត)</td>
+        <td><input type="radio" name="rate-reliable" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-reliable" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-reliable" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-reliable" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-reliable" value="5" aria-label="5"></td></tr>
+      <tr><td>ភាពងាយស្រួលលើទូរស័ព្ទ</td>
+        <td><input type="radio" name="rate-mobile" value="1" aria-label="1"></td>
+        <td><input type="radio" name="rate-mobile" value="2" aria-label="2"></td>
+        <td><input type="radio" name="rate-mobile" value="3" aria-label="3"></td>
+        <td><input type="radio" name="rate-mobile" value="4" aria-label="4"></td>
+        <td><input type="radio" name="rate-mobile" value="5" aria-label="5"></td></tr>
+    </tbody>
+  </table>
+
+  <h2>៤. មតិយោបល់បើកចំហ</h2>
+
+  <div class="open-q">
+    <div class="q">១. តើចំណុចណាដែលអ្នកចូលចិត្តបំផុត?</div>
+    <textarea name="q1" placeholder="សរសេរនៅទីនេះ..."></textarea>
+  </div>
+
+  <div class="open-q">
+    <div class="q">២. តើមានកន្លែងណាដែលធ្វើឱ្យអ្នកច្រឡំ ឬចុចមិនដំណើរការ?</div>
+    <textarea name="q2" placeholder="សរសេរនៅទីនេះ..."></textarea>
+  </div>
+
+  <div class="open-q">
+    <div class="q">៣. តើអ្នកចំណាយពេលប៉ុន្មាន ដើម្បីបញ្ចប់ការបញ្ជាទិញ ១ ដង?</div>
+    <textarea name="q3" placeholder="ឧ. ប្រហែល ២ នាទី"></textarea>
+  </div>
+
+  <div class="open-q">
+    <div class="q">៤. តើអ្នកគិតថាគួរបន្ថែមអ្វី ដើម្បីឱ្យប្រព័ន្ធនេះកាន់តែប្រើបានល្អ?</div>
+    <textarea name="q4" placeholder="សរសេរនៅទីនេះ..."></textarea>
+  </div>
+
+  <h2>៥. សេចក្តីសម្រេច</h2>
+  <label class="opt" style="display:inline-block; margin-right:22px; font-size:12.5px;">
+    <input type="radio" name="decision" value="accepted">ទទួលយក (គ្មានបញ្ហាធ្ងន់ធ្ងរ)
+  </label>
+  <label class="opt" style="display:inline-block; margin-right:22px; font-size:12.5px;">
+    <input type="radio" name="decision" value="conditional">ទទួលយកបាន តែត្រូវកែចំណុចតូចៗ
+  </label>
+  <label class="opt" style="display:inline-block; font-size:12.5px;">
+    <input type="radio" name="decision" value="rejected">មិនទាន់ទទួលយក
+  </label>
+
+  <div class="sign-grid">
+    <div>
+      <input type="text" name="sign-tester" placeholder="ឈ្មោះអ្នកសាកល្បង" style="margin-bottom:6px;">
+      <div class="sign-box">ហត្ថលេខាអ្នកសាកល្បង</div>
+    </div>
+    <div>
+      <input type="text" name="sign-qa" placeholder="ឈ្មោះអ្នកទទួលខុសត្រូវ" style="margin-bottom:6px;">
+      <div class="sign-box">ហត្ថលេខាអ្នកទទួលខុសត្រូវ (QA / Team Leader)</div>
+    </div>
+  </div>
+
+</form>
+
+<script>
+  var STORAGE_KEY = 'aura_uat_checklist_v1';
+  var form = document.getElementById('uatForm');
+  var statusEl = document.getElementById('status');
+
+  function collect() {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      if (el.type === 'radio') {
+        if (el.checked) data[el.name] = el.value;
+      } else if (el.type === 'checkbox') {
+        data[el.name] = el.checked;
+      } else {
+        data[el.name] = el.value;
+      }
+    });
+    return data;
+  }
+
+  function restore() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return; }
+    Object.keys(data).forEach(function (name) {
+      var els = form.querySelectorAll('[name="' + name.replace(/"/g, '\\"') + '"]');
+      Array.prototype.forEach.call(els, function (el) {
+        if (el.type === 'radio') {
+          el.checked = (el.value === data[name]);
+        } else if (el.type === 'checkbox') {
+          el.checked = !!data[name];
+        } else {
+          el.value = data[name];
+        }
+      });
+    });
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
+      if (statusEl) statusEl.textContent = 'បានរក្សាទុកស្វ័យប្រវត្តិ ✓';
+    } catch (e) {
+      if (statusEl) statusEl.textContent = 'មិនអាចរក្សាទុកស្វ័យប្រវត្តិបានទេ';
+    }
+  }
+
+  function clearAll() {
+    if (!confirm('តើអ្នកចង់សម្អាតទម្រង់ទាំងអស់មែនទេ?')) return;
+    form.reset();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    if (statusEl) statusEl.textContent = 'បានសម្អាតទម្រង់';
+  }
+
+  form.addEventListener('input', save);
+  form.addEventListener('change', save);
+  restore();
+</script>
+
+</body>
+</html>

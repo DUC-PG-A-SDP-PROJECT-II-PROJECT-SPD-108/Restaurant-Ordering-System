@@ -2,9 +2,13 @@ import React from 'react';
 
 export default function AdminDashboardTab({
   user,
+  permissions,
   orders,
   dishes,
   kdsStats,
+  dineInCount,
+  takeoutCount,
+  totalOrdersCount,
   occupiedTablesCount,
   restaurantTables,
   getTableStatus,
