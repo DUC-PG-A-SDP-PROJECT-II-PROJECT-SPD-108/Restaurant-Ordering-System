@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "start": "run.bat",
+    "dev": "node scripts/dev.js",
     "test": "node tests/run-tests-with-server.js",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\"",
     "test:suites": "node tests/run-all-tests.js",
     "test:db": "node tests/setup-test-db.js",
     "test:auth": "node tests/01_auth.test.js",
@@ -17,6 +19,7 @@
     "test:stats": "node tests/07_stats_analytics.test.js",
     "test:e2e": "node tests/08_e2e_workflow.test.js",
     "test:security": "node tests/09_security.test.js",
-    "test:load": "node tests/load-test.js"
+    "test:load": "node tests/load-test.js",
+    "test:all": "npm --prefix frontend run build && npm run test:unit && npm test && npm run test:load"
   }
 }

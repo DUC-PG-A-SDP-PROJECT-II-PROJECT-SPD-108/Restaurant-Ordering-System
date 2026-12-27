@@ -1,0 +1,925 @@
+[
+  {
+    "runId": "RUN-001",
+    "timestamp": "2026-12-13T01:37:21.698Z",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "2.70",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ],
+    "utcTime": "2026-12-13 01:37:21 UTC",
+    "unit": "test-case"
+  },
+  {
+    "runId": "RUN-002",
+    "timestamp": "2026-12-13T01:37:40.651Z",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "passed": 3,
+    "failed": 1,
+    "durationSec": "11.52",
+    "status": "FAIL",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "FAIL",
+        "summary": "200 reqs, 439.6 RPS, p95=182.7ms, err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 597.7 RPS, p95=52.9ms, err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 182.8 RPS, p95=107.7ms, err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "1278 reqs, 124.6 RPS, p95=286.9ms, err=0"
+      }
+    ],
+    "utcTime": "2026-12-13 01:37:40 UTC",
+    "unit": "scenario"
+  },
+  {
+    "runId": "RUN-003",
+    "timestamp": "2026-12-13T01:44:28.524Z",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "3.56",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ],
+    "utcTime": "2026-12-13 01:44:28 UTC",
+    "unit": "test-case"
+  },
+  {
+    "runId": "RUN-004",
+    "timestamp": "2026-12-13T01:44:57.810Z",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "passed": 3,
+    "failed": 1,
+    "durationSec": "11.76",
+    "status": "FAIL",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "FAIL",
+        "summary": "200 reqs, 339.7 RPS, p95=211.5ms, err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 490.7 RPS, p95=70.6ms, err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 167.2 RPS, p95=124.8ms, err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "1229 reqs, 119.7 RPS, p95=277.3ms, err=0"
+      }
+    ],
+    "utcTime": "2026-12-13 01:44:57 UTC",
+    "unit": "scenario"
+  },
+  {
+    "runId": "RUN-005",
+    "timestamp": "2026-12-13T01:50:01.596Z",
+    "utcTime": "2026-12-13 01:50:01 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "3.20",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-006",
+    "timestamp": "2026-12-13T01:50:30.740Z",
+    "utcTime": "2026-12-13 01:50:30 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "unit": "scenario",
+    "passed": 4,
+    "failed": 0,
+    "durationSec": "11.97",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "PASS",
+        "summary": "200 reqs, 327.9 RPS, p95=219.9ms (limit 300ms), err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 393.9 RPS, p95=83.2ms (limit 200ms), err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 150.5 RPS, p95=147.5ms (limit 400ms), err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "940 reqs, 91.2 RPS, p95=383.4ms (limit 400ms), err=0"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-007",
+    "timestamp": "2026-12-13T01:51:11.713Z",
+    "utcTime": "2026-12-13 01:51:11 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "3.40",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-008",
+    "timestamp": "2026-12-13T01:52:30.193Z",
+    "utcTime": "2026-12-13 01:52:30 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "3.25",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-009",
+    "timestamp": "2026-12-13T01:52:50.717Z",
+    "utcTime": "2026-12-13 01:52:50 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "unit": "scenario",
+    "passed": 4,
+    "failed": 0,
+    "durationSec": "12.06",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "PASS",
+        "summary": "200 reqs, 289.9 RPS, p95=224.9ms (limit 300ms), err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 337.9 RPS, p95=113.1ms (limit 200ms), err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 147.9 RPS, p95=142.3ms (limit 400ms), err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "1120 reqs, 109.3 RPS, p95=303.2ms (limit 500ms), err=0"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-010",
+    "timestamp": "2026-12-13T02:08:23.422Z",
+    "utcTime": "2026-12-13 02:08:23 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "1.99",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-011",
+    "timestamp": "2026-12-13T02:09:02.262Z",
+    "utcTime": "2026-12-13 02:09:02 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "1.72",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-012",
+    "timestamp": "2026-12-13T02:09:18.115Z",
+    "utcTime": "2026-12-13 02:09:18 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "unit": "scenario",
+    "passed": 4,
+    "failed": 0,
+    "durationSec": "11.19",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "PASS",
+        "summary": "200 reqs, 544.1 RPS, p95=107.1ms (limit 300ms), err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 867.1 RPS, p95=41.1ms (limit 200ms), err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 249.3 RPS, p95=84.6ms (limit 400ms), err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "1708 reqs, 166.7 RPS, p95=238.8ms (limit 500ms), err=0"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-013",
+    "timestamp": "2026-12-27T01:29:42.836Z",
+    "utcTime": "2026-12-27 01:29:42 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "1.46",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-014",
+    "timestamp": "2026-12-27T02:07:00.548Z",
+    "utcTime": "2026-12-27 02:07:00 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "1.14",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-015",
+    "timestamp": "2026-12-27T02:09:04.392Z",
+    "utcTime": "2026-12-27 02:09:04 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "1.36",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-016",
+    "timestamp": "2026-12-27T02:49:43.621Z",
+    "utcTime": "2026-12-27 02:49:43 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "unit": "scenario",
+    "passed": 4,
+    "failed": 0,
+    "durationSec": "11.60",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "PASS",
+        "summary": "200 reqs, 420.9 RPS, p95=172.7ms (limit 300ms), err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 596.9 RPS, p95=51.7ms (limit 200ms), err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 176.1 RPS, p95=113.3ms (limit 400ms), err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "1299 reqs, 126.1 RPS, p95=285.3ms (limit 500ms), err=0"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-017",
+    "timestamp": "2026-12-27T03:01:12.681Z",
+    "utcTime": "2026-12-27 03:01:12 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm test",
+    "suiteType": "API, E2E & Security Suites",
+    "unit": "test-case",
+    "passed": 52,
+    "failed": 0,
+    "durationSec": "1.15",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "Auth & RBAC",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Categories",
+        "status": "PASS",
+        "summary": "4 passed, 0 failed"
+      },
+      {
+        "name": "Menu & Dishes",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Orders & KDS",
+        "status": "PASS",
+        "summary": "7 passed, 0 failed"
+      },
+      {
+        "name": "Vouchers & Promo",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Staff & HR",
+        "status": "PASS",
+        "summary": "5 passed, 0 failed"
+      },
+      {
+        "name": "Stats & Analytics",
+        "status": "PASS",
+        "summary": "2 passed, 0 failed"
+      },
+      {
+        "name": "E2E Combined Workflow",
+        "status": "PASS",
+        "summary": "6 passed, 0 failed"
+      },
+      {
+        "name": "Security & Data Integrity",
+        "status": "PASS",
+        "summary": "10 passed, 0 failed"
+      }
+    ]
+  },
+  {
+    "runId": "RUN-018",
+    "timestamp": "2026-12-27T03:27:14.384Z",
+    "utcTime": "2026-12-27 03:27:14 UTC",
+    "branch": "update-ui-admin",
+    "commit": "629fb28",
+    "command": "npm run test:load",
+    "suiteType": "API Load Test (4 Scenarios)",
+    "unit": "scenario",
+    "passed": 4,
+    "failed": 0,
+    "durationSec": "10.67",
+    "status": "PASS",
+    "details": [
+      {
+        "name": "1. Menu & Categories Read (50c)",
+        "status": "PASS",
+        "summary": "200 reqs, 1158.3 RPS, p95=78.3ms (limit 300ms), err=0"
+      },
+      {
+        "name": "2. KDS Order Polling (30c)",
+        "status": "PASS",
+        "summary": "150 reqs, 1436.8 RPS, p95=26.7ms (limit 200ms), err=0"
+      },
+      {
+        "name": "3. Concurrent Order Writes (20c)",
+        "status": "PASS",
+        "summary": "100 reqs, 362.5 RPS, p95=62.4ms (limit 400ms), err=0"
+      },
+      {
+        "name": "4. Mixed Workload 10s (25c)",
+        "status": "PASS",
+        "summary": "2630 reqs, 260.0 RPS, p95=185.2ms (limit 500ms), err=0"
+      }
+    ]
+  }
+]

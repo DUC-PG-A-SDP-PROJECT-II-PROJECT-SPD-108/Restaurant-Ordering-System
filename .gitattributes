@@ -1,0 +1,4 @@
+# Auto-generated test evidence files.
+# `union` merge keeps appended rows from both sides instead of producing
+# "merge conflict" markers when two branches each run the test suite.
+TEST_EXECUTION_LOG.md merge=union

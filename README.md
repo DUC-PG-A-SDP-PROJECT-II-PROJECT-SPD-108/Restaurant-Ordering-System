@@ -165,8 +165,12 @@ restaurant-ordering-system/
 ├── test.bat                                # One-Click Test Runner (រត់ 43 Automated Tests)
 ├── package.json                            # Root Workspace Configuration (`npm test`)
 ├── README.md                               # ឯកសារណែនាំគម្រោង (ឯកសារនេះ)
-├── week-1-wiki.md                          # ឯកសារលម្អិត Week 1: SRS & Requirements
-└── week-2-wiki.md                          # ឯកសារលម្អិត Week 2: UI/UX, ERD & Architecture
+└── docs/
+    ├── week-1-wiki.md                      # Week 1: SRS & Requirements
+    ├── week-2-wiki.md                      # Week 2: UI/UX, ERD & Architecture
+    ├── week-3-wiki.md                      # Week 3: Implementation, Cloud & Deployment
+    ├── week-4-wiki.md                      # Week 4: SQLite, Security & UI Redesign
+    └── week-5-wiki.md                      # Week 5: Split Architecture, Reports & Testing
 ```
 
 ---
@@ -389,8 +393,11 @@ EXEC TIME    : ~1.7 seconds
 
 ## 📚 ១០. ឯកសារផែនការប្រចាំសប្តាហ៍ (Weekly Documentation Wiki)
 
-* 📄 [week-1-wiki.md](file:///d:/Desktop/Restaurant%20Ordering%20System/week-1-wiki.md): ឯកសារលម្អិតពីការរៀបចំផែនការ, Problem Statement, Stakeholders, Use Cases, និងតម្រូវការមុខងារ (SRS)។
-* 📄 [week-2-wiki.md](file:///d:/Desktop/Restaurant%20Ordering%20System/week-2-wiki.md): ឯកសារលម្អិតពីការរចនា UI/UX Design System, Wireframes, Database ERD, Data Dictionary, DFD, និង Architecture។
+* 📄 [docs/week-1-wiki.md](./docs/week-1-wiki.md): ឯកសារលម្អិតពីការរៀបចំផែនការ, Problem Statement, Stakeholders, Use Cases, និងតម្រូវការមុខងារ (SRS)។
+* 📄 [docs/week-2-wiki.md](./docs/week-2-wiki.md): ឯកសារលម្អិតពីការរចនា UI/UX Design System, Wireframes, Database ERD, Data Dictionary, DFD, និង Architecture។
+* 📄 [docs/week-3-wiki.md](./docs/week-3-wiki.md): ឯកសារលម្អិតពី System Implementation, RBAC, Bakong KHQR, Realtime Sync និង Deployment។
+* 📄 [docs/week-4-wiki.md](./docs/week-4-wiki.md): ឯកសារលម្អិតពី Native SQLite, Backend Security Hardening, Indexes និង Customer/KDS UI Redesign។
+* 📄 [docs/week-5-wiki.md](./docs/week-5-wiki.md): ឯកសារលម្អិតពី Split Architecture, Financial Sales Reports, Load Testing និង Test Record Strategy។
 
 ---
 **អភិវឌ្ឍន៍សម្រាប់:** Topic 5: Software Project Development  
